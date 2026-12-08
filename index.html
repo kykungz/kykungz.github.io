@@ -65,13 +65,7 @@
     a:hover, a:focus-visible { border-bottom-color: currentColor; outline: none; }
     a::before { content: "→ "; color: var(--muted); }
     .links { display: flex; flex-wrap: wrap; gap: 4px 28px; }
-    .cursor {
-      display: inline-block; width: .6em; height: 1.15em; vertical-align: -.2em;
-      background: var(--fg); animation: blink 1.1s steps(1) infinite;
-    }
-    @keyframes blink { 50% { opacity: 0; } }
     .js .line[data-hidden] { display: none; }
-    @media (prefers-reduced-motion: reduce) { .cursor { animation: none; } }
     @media (max-width: 480px) { body { font-size: 13px; } .body { padding: 14px; } }
   </style>
   <script>document.documentElement.className = 'js';</script>
@@ -84,7 +78,7 @@
     </div>
     <div class="body" id="out">
       <div class="line" data-cmd><span class="ps">➜</span> <span class="path">~</span> <span class="cmd">whoami</span></div>
-      <div class="line"><span class="name">Kongpon Charanwattanakit</span> <span class="muted">aka</span> <span class="name">Jacky</span></div>
+      <div class="line"><span class="name">Kongpon Charanwattanakit</span> <span class="muted">(Jacky)</span></div>
       <div class="gap line"></div>
       <div class="line" data-cmd><span class="ps">➜</span> <span class="path">~</span> <span class="cmd">./build-site.sh</span></div>
       <div class="line"><span class="warn">⚠</span> site is under construction</div>
@@ -97,7 +91,10 @@
         <a href="/resume.pdf">resume.pdf</a>
       </div>
       <div class="gap line"></div>
-      <div class="line"><span class="ps">➜</span> <span class="path">~</span> <span class="cursor" aria-hidden="true"></span></div>
+      <div class="line" data-cmd><span class="ps">➜</span> <span class="path">~</span> <span class="cmd">exit</span></div>
+      <div class="line muted">logout</div>
+      <div class="gap line"></div>
+      <div class="line muted">[Process completed]</div>
     </div>
   </main>
   <script>
